@@ -162,3 +162,19 @@ footer.site { border-top: 1px solid var(--line); padding: 28px 0 calc(28px + env
 
 .stage.ratio-tiles { aspect-ratio: 16 / 10; max-height: 74vh; }
 @media (max-width: 640px) { .stage.ratio-tiles { aspect-ratio: 1 / 1; } }
+
+/* phones in landscape: title and buttons on the left, sphere on the right */
+@media (orientation: landscape) and (max-height: 560px) and (min-aspect-ratio: 3/2) {
+  .hero { min-height: 100svh; grid-template-rows: auto auto 1fr; }
+  .hero .title, .hero .actions { width: 52%; text-align: left; padding-left: max(20px, env(safe-area-inset-left)); }
+  .hero .title { padding-top: 22px; }
+  .hero h1 { font-size: clamp(1.9rem, 4.6vw, 2.8rem); }
+  .hero .actions { align-self: end; }
+  .cta-row, .install-panel { margin-left: 0; }
+  .explore { justify-content: flex-start; } .explore .btn { min-width: 0; width: 100%; max-width: 560px; }
+  .hint { text-align: left; }
+}
+@media (orientation: landscape) and (max-height: 560px) {
+  .page-head { padding: 12px 0 0; } .page-head h1 { font-size: 1.6rem; margin-bottom: 4px; } .page-head p { font-size: .9rem; margin-bottom: 6px; }
+  .topbar .wrap { min-height: 48px; }
+}

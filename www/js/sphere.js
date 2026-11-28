@@ -146,7 +146,10 @@ export function createSignature(canvas, o = {}) {
     renderer.setSize(w, h, false); camera.aspect = w / h;
     // keep the whole ring system in frame on tall portrait screens
     const halfH = Math.atan(2.25 / camera.position.length());
-    camera.fov = Math.max(45, THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(halfH) / (w / h)))); camera.fov = Math.min(camera.fov, 80); camera.updateProjectionMatrix();
+    camera.fov = Math.max(45, THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(halfH) / (w / h)))); camera.fov = Math.min(camera.fov, 80);
+    // short landscape screens (phones on their side): slide the sphere right so the title and buttons sit beside it
+    if (o.shiftWhenShort && w / h > 1.5 && h < 560) camera.setViewOffset(w, h, -w * .24, 0, w, h); else camera.clearViewOffset();
+    camera.updateProjectionMatrix();
   };
   new ResizeObserver(resize).observe(canvas); resize();
 

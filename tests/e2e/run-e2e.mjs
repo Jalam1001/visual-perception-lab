@@ -117,6 +117,7 @@ await page.goto(BASE + 'color.html'); await page.waitForTimeout(1200);
 await tap('#t-bridge'); await tap('#t-values'); await page.waitForTimeout(300);
 await page.locator('#tiles').screenshot({ path: `${SHOTS}/touch-tiles-connected.png` });
 await page.locator('#room').scrollIntoViewIfNeeded(); await tap('#l-preset button[data-v="1900"]'); await page.waitForTimeout(800);
+await page.locator('#room').scrollIntoViewIfNeeded(); await page.waitForTimeout(300);
 const rb = await page.locator('#room').boundingBox();
 await page.touchscreen.tap(rb.x + rb.width * .2, rb.y + rb.height * .3); await page.waitForTimeout(800);
 const meas = { paint: await page.locator('#m-paint-t').innerText(), screen: await page.locator('#m-screen-t').innerText() };

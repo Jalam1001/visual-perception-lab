@@ -5,7 +5,7 @@ import { isApp, isCoarse, APK_URL } from './common.js';
 //    (the 3D gallery offers full touch orbit).
 const canvas = document.getElementById('sig');
 try {
-  const sig = createSignature(canvas, { interactive: !isCoarse, zoom: false, density: 1 });
+  const sig = createSignature(canvas, { interactive: !isCoarse, zoom: false, density: 1, shiftWhenShort: true });
   window.__vpl.sig = sig;
   if (isCoarse) document.getElementById('sig-hint').textContent = 'Scroll for the introduction · orbit the sphere in the 3D gallery';
 } catch (e) {
