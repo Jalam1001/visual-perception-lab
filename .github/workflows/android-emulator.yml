@@ -1,5 +1,5 @@
 name: Android emulator test (release APK)
-# Manually triggered. Installs the APK published on the v1.0.0 release on
+# Manually triggered. Installs the APK published on the v0.1 release on
 # KVM-accelerated phone and tablet emulators, drives the app, screenshots the
 # entrance and every exhibit, and tries the PWA install in emulator Chrome.
 on:

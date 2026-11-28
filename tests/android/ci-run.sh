@@ -3,7 +3,7 @@
 # Downloads the APK from the GitHub Release, installs it, drives it, and tries the PWA install in Chrome.
 set -u
 LABEL="$1"; OUT="emu-shots"; mkdir -p "$OUT"
-APK_URL="https://github.com/Jalam1001/visual-perception-lab/releases/download/v1.0.0/visual-perception-lab-v1.0.0.apk"
+APK_URL="https://github.com/Jalam1001/visual-perception-lab/releases/download/v0.1/visual-perception-lab-v0.1.apk"
 SITE="https://jalam1001.github.io/visual-perception-lab/"
 curl -sSL -o vpl.apk "$APK_URL"
 sha256sum vpl.apk | tee "$OUT/$LABEL-apk-sha256.txt"

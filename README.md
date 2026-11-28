@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Website (entrance)** | https://jalam1001.github.io/visual-perception-lab/ |
-| **Android APK** | [visual-perception-lab-v1.0.0.apk](https://github.com/Jalam1001/visual-perception-lab/releases/download/v1.0.0/visual-perception-lab-v1.0.0.apk) · [release v1.0.0](https://github.com/Jalam1001/visual-perception-lab/releases/tag/v1.0.0) |
+| **Android APK** | [visual-perception-lab-v0.1.apk](https://github.com/Jalam1001/visual-perception-lab/releases/download/v0.1/visual-perception-lab-v0.1.apk) · [release v0.1](https://github.com/Jalam1001/visual-perception-lab/releases/tag/v0.1) |
 | **Testing report** | [docs/TESTING.md](docs/TESTING.md) |
 
 <p>
@@ -122,13 +122,13 @@ Verify and publish:
 
 ```bash
 $ANDROID_HOME/build-tools/35.0.0/apksigner verify --print-certs app-release.apk
-cp android/app/build/outputs/apk/release/app-release.apk visual-perception-lab-v1.0.0.apk
-gh release create v1.0.0 visual-perception-lab-v1.0.0.apk --title "Visual Perception Lab v1.0.0" --notes-file docs/RELEASE_NOTES.md
+cp android/app/build/outputs/apk/release/app-release.apk visual-perception-lab-v0.1.apk
+gh release create v0.1 visual-perception-lab-v0.1.apk --title "Visual Perception Lab v0.1" --notes-file docs/RELEASE_NOTES.md
 ```
 
 Updates must be signed with the same key to install over an earlier version.
 
-Application ID `io.github.jalam1001.visualperceptionlab`, versionName 1.0.0, versionCode 1, minSdk 24 (Android 7.0), targetSdk 35.
+Application ID `io.github.jalam1001.visualperceptionlab`, versionName 0.1, versionCode 2, minSdk 24 (Android 7.0), targetSdk 35.
 
 ## Testing
 

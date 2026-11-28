@@ -6,8 +6,8 @@ export const isCoarse = window.matchMedia('(pointer: coarse)').matches;
 export const isSmall = Math.min(screen.width, screen.height) < 600;
 /** Pixel ratio cap: crisp on phones without burning the GPU. */
 export const maxDPR = (cap = 2) => Math.min(window.devicePixelRatio || 1, isSmall ? Math.min(cap, 2) : cap);
-export const APK_URL = 'https://github.com/Jalam1001/visual-perception-lab/releases/download/v1.0.0/visual-perception-lab-v1.0.0.apk';
-export const RELEASE_URL = 'https://github.com/Jalam1001/visual-perception-lab/releases/tag/v1.0.0';
+export const APK_URL = 'https://github.com/Jalam1001/visual-perception-lab/releases/download/v0.1/visual-perception-lab-v0.1.apk';
+export const RELEASE_URL = 'https://github.com/Jalam1001/visual-perception-lab/releases/tag/v0.1';
 export const REPO_URL = 'https://github.com/Jalam1001/visual-perception-lab';
 
 const NAV = [

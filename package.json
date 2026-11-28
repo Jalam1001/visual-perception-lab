@@ -1,6 +1,6 @@
 {
   "name": "visual-perception-lab",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "private": true,
   "description": "Visual Perception Lab: an interactive, responsive website, PWA and Android app about how humans see.",
   "license": "MIT",

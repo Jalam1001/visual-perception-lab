@@ -1,6 +1,8 @@
-# Testing record — Visual Perception Lab v1.0.0
+# Testing record — Visual Perception Lab v0.1
 
 Everything below was run on 28 Nov 2026 (America/New_York). **No physical phone or tablet was used.**
+
+The public version was later retagged from v1.0.0 to v0.1 (versionName `0.1`, versionCode 2). The tests below were run against the site and APK as they stood under the withdrawn v1.0.0 label; the only intended differences in v0.1 are version strings and download URLs.
 
 ## 1. Website — Playwright (automated)
 
@@ -37,7 +39,7 @@ Screenshots: `/workspace/vpl-shots/live/` and `/workspace/vpl-shots/local/` on t
 
 ## 2. Android APK
 
-The signed release APK (`visual-perception-lab-v1.0.0.apk`, v2 signature, certificate SHA-256
+The signed release APK (`visual-perception-lab-v0.1.apk`, v2 signature, certificate SHA-256
 `b2:f7:67:…:40:76:28`) was verified with `apksigner verify`.
 
 ### Local emulator (build box) — could not render

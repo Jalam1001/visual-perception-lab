@@ -63,7 +63,7 @@ const introText = await page.locator('#introduction').innerText();
 check('intro-content', ['Sight', 'Hearing', 'Taste', 'Touch', 'Smell', 'Intuition', 'sixth sense', 'rapid judgment', 'cortex', 'cognitive psychology', 'visual neuroscience', 'Faber Birren'].every((w) => introText.includes(w)), 'all key terms present');
 await tap('#install-btn'); await page.waitForTimeout(300);
 const panel = await page.evaluate(() => ({ open: !document.getElementById('install-panel').hidden, manual: !document.getElementById('install-manual').hidden, apk: document.getElementById('apk-link').href }));
-check('install-panel', panel.open && panel.manual && panel.apk.endsWith('/releases/download/v1.0.0/visual-perception-lab-v1.0.0.apk'), panel);
+check('install-panel', panel.open && panel.manual && panel.apk.endsWith('/releases/download/v0.1/visual-perception-lab-v0.1.apk'), panel);
 await page.screenshot({ path: `${SHOTS}/touch-install-panel.png` });
 const nRefs = await page.locator('#references a[href^="http"]').count();
 check('references-links', nRefs >= 20, `${nRefs} external links`);
