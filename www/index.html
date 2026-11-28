@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#04050d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js"}}</script>
+<title>Visual Perception Lab — how humans see</title>
+<meta name="description" content="An interactive lab about how humans see: illusions, Magic Eye stereograms, reversible motion, attention, colour and light, and the path a signal takes through the brain.">
+<meta property="og:title" content="Visual Perception Lab">
+<meta property="og:description" content="Interactive exhibits about how humans see.">
+<meta property="og:image" content="assets/art/og.jpg">
+</head>
+<body class="entrance">
+<main id="main">
+  <!-- 1. Title with the signature sphere animation -->
+  <section class="hero" aria-label="Visual Perception Lab">
+    <canvas class="sig" id="sig" aria-hidden="true"></canvas>
+    <div class="title">
+      <div class="kicker">An interactive exhibition on how humans see</div>
+      <h1><span class="grad-text">Visual Perception Lab</span></h1>
+    </div>
+    <div></div>
+    <div class="actions">
+      <!-- 2. Open Website + Install on Android, side by side -->
+      <div class="cta-row">
+        <a class="btn primary" href="lab.html" id="open-site">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>
+          Open Website</a>
+        <button class="btn glow" type="button" id="install-btn" aria-expanded="false" aria-controls="install-panel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7m-3-3 3 3 3-3M10 18h4"/></svg>
+          Install on Android</button>
+      </div>
+      <div class="install-panel" id="install-panel" hidden>
+        <h2>Install the lab</h2>
+        <div id="install-auto" hidden>
+          <p class="small muted">Chrome can install the lab as an app. Confirm in the prompt that just opened, or tap below.</p>
+          <div class="row"><button class="btn primary small" type="button" id="install-now">Install app</button></div>
+        </div>
+        <div id="install-manual">
+          <p class="small muted" id="install-why">Chrome’s install prompt isn’t available right now. Install from the Chrome menu instead:</p>
+          <ol class="small">
+            <li>Open this page in <b>Chrome</b> on your Android phone or tablet.</li>
+            <li>Tap the menu <span class="kbd" aria-label="three dots">⋮</span> at the top right.</li>
+            <li>Choose <b>Install app</b> (on some versions: <b>Add to Home screen</b> → <b>Install</b>).</li>
+            <li>Open <b>Visual Perception Lab</b> from your home screen.</li>
+          </ol>
+        </div>
+        <p class="status" id="install-status" role="status"></p>
+        <div class="row">
+          <a class="btn small" id="apk-link" href="https://github.com/Jalam1001/visual-perception-lab/releases/download/v1.0.0/visual-perception-lab-v1.0.0.apk" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg>
+            Download APK</a>
+          <a class="small" href="https://github.com/Jalam1001/visual-perception-lab/releases/tag/v1.0.0">Release notes &amp; checksum</a>
+        </div>
+        <p class="small muted" style="margin:10px 0 0">The APK is signed and needs Android 7.0 or newer. Android will ask you to allow installs from your browser the first time.</p>
+      </div>
+      <!-- 3. Explore the Visuals -->
+      <div class="explore"><a class="btn" href="gallery.html" id="explore">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>
+        Explore the Visuals</a></div>
+      <p class="hint" id="sig-hint">Drag the sphere to orbit it · scroll for the introduction</p>
+    </div>
+  </section>
+
+  <!-- 4. Short introduction -->
+  <section class="block intro" id="introduction" aria-labelledby="intro-h">
+    <div class="narrow">
+      <h2 id="intro-h">Six ways of knowing the world</h2>
+      <p>We usually count five senses and often add a sixth:</p>
+      <ul class="senses">
+        <li class="sight"><b>Sight</b><span>light, colour, form, motion, depth</span></li>
+        <li><b>Hearing</b><span>pressure waves in air</span></li>
+        <li><b>Taste</b><span>chemistry on the tongue</span></li>
+        <li><b>Touch</b><span>pressure, texture, temperature</span></li>
+        <li><b>Smell</b><span>molecules in the air</span></li>
+        <li><b>Intuition</b><span>rapid judgment — the “sixth sense”</span></li>
+      </ul>
+      <p><b>Intuition</b> is not a sense organ but a rapid judgment: a conclusion that arrives before we can explain it, which is why people call it a <i>“sixth sense.”</i> Cognitive psychologists describe it as fast, automatic pattern recognition built from experience.<sup><a href="#r-kahneman">[1]</a></sup></p>
+      <p><b>Vision usually leads when we judge where things are.</b> The eye resolves space far more finely than the ear or the skin, and the brain weights each sense by how reliable it is — so the sharper visual estimate wins. That is why a ventriloquist’s voice seems to come from the puppet’s moving mouth. Blur the image and the lead passes to hearing or touch.<sup><a href="#r-alais">[2]</a><a href="#r-ernst">[3]</a></sup></p>
+      <p><b>Seeing takes a lot of brain.</b> In macaque monkeys more than thirty visual areas cover roughly half of the neocortex,<sup><a href="#r-felleman">[4]</a></sup> and in people a substantial part of the cortex — the whole occipital lobe and large parts of the temporal and parietal lobes — takes part in seeing, through a chain of maps that begins in the retina and passes through the thalamus to the visual cortex.<sup><a href="#r-wandell">[5]</a><a href="#r-grill">[6]</a></sup></p>
+      <p>This lab is grounded in <b>cognitive psychology</b> (how perception groups, guesses and attends), <b>visual neuroscience</b> (how the retina, thalamus and cortex build what we see), and <b>Faber Birren’s</b> work on <i>colour and human response</i> — the study of how colour and light shape mood, attention and comfort, which modern colour psychology continues to test.<sup><a href="#r-birren">[7]</a><a href="#r-elliot">[8]</a></sup> Each exhibit lets you see an effect for yourself before reading why it happens.</p>
+      <p><a class="btn small" href="lab.html">Open the full site index →</a></p>
+    </div>
+  </section>
+
+  <!-- 5. References -->
+  <section class="block refs" id="references" aria-labelledby="refs-h">
+    <div class="narrow">
+      <h2 id="refs-h">References</h2>
+      <h3>Introduction</h3>
+      <ol>
+        <li id="r-kahneman">Kahneman, D. (2003). A perspective on judgment and choice: Mapping bounded rationality. <i>American Psychologist, 58</i>(9), 697–720. <a href="https://doi.org/10.1037/0003-066X.58.9.697">doi:10.1037/0003-066X.58.9.697</a> · see also Kahneman &amp; Klein (2009), Conditions for intuitive expertise, <a href="https://doi.org/10.1037/a0016755">doi:10.1037/a0016755</a></li>
+        <li id="r-alais">Alais, D., &amp; Burr, D. (2004). The ventriloquist effect results from near-optimal bimodal integration. <i>Current Biology, 14</i>(3), 257–262. <a href="https://doi.org/10.1016/j.cub.2004.01.029">doi:10.1016/j.cub.2004.01.029</a></li>
+        <li id="r-ernst">Ernst, M. O., &amp; Banks, M. S. (2002). Humans integrate visual and haptic information in a statistically optimal fashion. <i>Nature, 415</i>, 429–433. <a href="https://doi.org/10.1038/415429a">doi:10.1038/415429a</a></li>
+        <li id="r-felleman">Felleman, D. J., &amp; Van Essen, D. C. (1991). Distributed hierarchical processing in the primate cerebral cortex. <i>Cerebral Cortex, 1</i>(1), 1–47. <a href="https://doi.org/10.1093/cercor/1.1.1">doi:10.1093/cercor/1.1.1</a></li>
+        <li id="r-wandell">Wandell, B. A., Dumoulin, S. O., &amp; Brewer, A. A. (2007). Visual field maps in human cortex. <i>Neuron, 56</i>(2), 366–383. <a href="https://doi.org/10.1016/j.neuron.2007.10.012">doi:10.1016/j.neuron.2007.10.012</a></li>
+        <li id="r-grill">Grill-Spector, K., &amp; Malach, R. (2004). The human visual cortex. <i>Annual Review of Neuroscience, 27</i>, 649–677. <a href="https://doi.org/10.1146/annurev.neuro.27.070203.144220">doi:10.1146/annurev.neuro.27.070203.144220</a></li>
+        <li id="r-birren">Birren, F. (1978). <i>Color and Human Response.</i> Van Nostrand Reinhold. <a href="https://archive.org/details/colorhumanrespon0000birr">Internet Archive</a> · Birren, F. (1950). <i>Color Psychology and Color Therapy.</i> <a href="https://archive.org/details/colorpsychologyc0000birr">Internet Archive</a> · <a href="https://en.wikipedia.org/wiki/Faber_Birren">About Faber Birren</a></li>
+        <li id="r-elliot">Elliot, A. J., &amp; Maier, M. A. (2014). Color psychology: Effects of perceiving color on psychological functioning in humans. <i>Annual Review of Psychology, 65</i>, 95–120. <a href="https://doi.org/10.1146/annurev-psych-010213-115035">doi:10.1146/annurev-psych-010213-115035</a></li>
+      </ol>
+      <h3>Exhibits</h3>
+      <ol start="9">
+        <li id="r-kanizsa">Kanizsa, G. (1976). Subjective contours. <i>Scientific American, 234</i>(4), 48–52. <a href="https://doi.org/10.1038/scientificamerican0476-48">doi:10.1038/scientificamerican0476-48</a> — <i>illusory triangle</i></li>
+        <li id="r-wagemans">Wagemans, J., et al. (2012). A century of Gestalt psychology in visual perception: I. Perceptual grouping and figure–ground organization. <i>Psychological Bulletin, 138</i>(6), 1172–1217. <a href="https://doi.org/10.1037/a0029333">doi:10.1037/a0029333</a> — <i>grouping by colour</i></li>
+        <li id="r-julesz">Julesz, B. (1960). Binocular depth perception of computer-generated patterns. <i>Bell System Technical Journal, 39</i>(5), 1125–1162. <a href="https://doi.org/10.1002/j.1538-7305.1960.tb03954.x">doi:10.1002/j.1538-7305.1960.tb03954.x</a></li>
+        <li id="r-tyler">Tyler, C. W., &amp; Clarke, M. B. (1990). The autostereogram. <i>Proc. SPIE 1256</i>, 182. <a href="https://doi.org/10.1117/12.19904">doi:10.1117/12.19904</a> · Thimbleby, H. W., Inglis, S., &amp; Witten, I. H. (1994). Displaying 3D images: algorithms for single-image random-dot stereograms. <i>Computer, 27</i>(10), 38–48. <a href="https://doi.org/10.1109/2.318576">doi:10.1109/2.318576</a> — <i>Magic Eye</i></li>
+        <li id="r-wallach">Wallach, H., &amp; O’Connell, D. N. (1953). The kinetic depth effect. <i>Journal of Experimental Psychology, 45</i>(4), 205–217. <a href="https://doi.org/10.1037/h0056880">doi:10.1037/h0056880</a> · Sterzer, P., Kleinschmidt, A., &amp; Rees, G. (2009). The neural bases of multistable perception. <i>Trends in Cognitive Sciences, 13</i>(7), 310–318. <a href="https://doi.org/10.1016/j.tics.2009.04.006">doi:10.1016/j.tics.2009.04.006</a> — <i>reversible motion, Necker cube</i></li>
+        <li id="r-rama">Ramachandran, V. S., &amp; Anstis, S. M. (1985). Perceptual organization in multistable apparent motion. <i>Perception, 14</i>(2), 135–143. <a href="https://doi.org/10.1068/p140135">doi:10.1068/p140135</a> — <i>motion quartet</i></li>
+        <li id="r-bonneh">Bonneh, Y. S., Cooperman, A., &amp; Sagi, D. (2001). Motion-induced blindness in normal observers. <i>Nature, 411</i>, 798–801. <a href="https://doi.org/10.1038/35081073">doi:10.1038/35081073</a> — <i>disappearing dots</i></li>
+        <li id="r-suchow">Suchow, J. W., &amp; Alvarez, G. A. (2011). Motion silences awareness of visual change. <i>Current Biology, 21</i>(2), 140–143. <a href="https://doi.org/10.1016/j.cub.2010.12.019">doi:10.1016/j.cub.2010.12.019</a> — <i>colour changes hidden by motion</i></li>
+        <li id="r-albers">Albers, J. (1963/2013). <i>Interaction of Color</i> (50th anniversary ed.). Yale University Press. <a href="https://yalebooks.yale.edu/book/9780300179354/interaction-of-color/">Publisher page</a> · <a href="https://en.wikipedia.org/wiki/Checker_shadow_illusion">Adelson’s checker-shadow illusion</a> — <i>identical tiles</i></li>
+        <li id="r-foster">Foster, D. H. (2011). Color constancy. <i>Vision Research, 51</i>(7), 674–700. <a href="https://doi.org/10.1016/j.visres.2010.09.006">doi:10.1016/j.visres.2010.09.006</a> — <i>paint vs. light room</i></li>
+        <li id="r-livingstone">Livingstone, M., &amp; Hubel, D. (1988). Segregation of form, color, movement, and depth: anatomy, physiology, and perception. <i>Science, 240</i>(4853), 740–749. <a href="https://doi.org/10.1126/science.3283936">doi:10.1126/science.3283936</a></li>
+        <li id="r-zeki">Zeki, S., et al. (1991). A direct demonstration of functional specialization in human visual cortex. <i>Journal of Neuroscience, 11</i>(3), 641–649. <a href="https://doi.org/10.1523/JNEUROSCI.11-03-00641.1991">doi:10.1523/JNEUROSCI.11-03-00641.1991</a> — <i>V4 colour, V5/MT motion</i></li>
+        <li id="r-webvision">Kolb, H., Nelson, R., Fernandez, E., &amp; Jones, B. (eds.). <i>Webvision: The Organization of the Retina and Visual System.</i> University of Utah. <a href="https://webvision.med.utah.edu/">webvision.med.utah.edu</a> · <a href="https://en.wikipedia.org/wiki/Visual_system">Visual system overview</a> — <i>signal path through the brain</i></li>
+      </ol>
+    </div>
+  </section>
+</main>
+<footer class="site"><div class="narrow">
+  <p>Visual Perception Lab · all artwork, stereograms, 3D models and animations are generated in code for this site. <a href="https://github.com/Jalam1001/visual-perception-lab">Source on GitHub</a> · MIT licence.</p>
+  <p>Exhibits are for learning and enjoyment. If flicker or motion makes you uncomfortable, look away; the lab respects your device’s “reduce motion” setting.</p>
+</div></footer>
+<script type="module" src="js/entrance.js"></script>
+</body>
+</html>

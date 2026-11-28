@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#04050d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js"}}</script>
+<title>Colour &amp; light — Visual Perception Lab</title>
+<meta name="description" content="Identical tiles on different backgrounds, and a 3D room with separate paint and lighting controls.">
+</head>
+<body>
+<header class="topbar" data-topbar></header>
+<main id="main" class="wrap">
+  <div class="page-head">
+    <h1><span class="grad-text">Colour &amp; light</span></h1>
+    <p>The light that reaches your eye mixes two things: the surface’s paint and the light falling on it. Your brain tries to pull them apart — and its guesses depend on everything around.</p>
+  </div>
+
+  <article class="exhibit">
+    <header><h2>Identical tiles</h2>
+      <p class="prompt">Tiles A and B are exactly the same colour. Don’t believe it? Look first — then connect them.</p></header>
+    <div class="stage ratio-tiles"><canvas id="tiles" role="img" aria-label="Two identical tiles on different backgrounds"></canvas></div>
+    <div class="controls">
+      <div class="seg" id="t-mode" role="group" aria-label="Scene"><button data-v="shadow" aria-pressed="true">Shadowed board</button><button data-v="gradient">Gradient</button><button data-v="albers">Albers colours</button></div>
+      <button class="btn primary small" id="t-bridge" type="button" aria-pressed="false">Connect the tiles</button>
+      <button class="btn small" id="t-mask" type="button" aria-pressed="false">Hide the surroundings</button>
+      <button class="btn small" id="t-values" type="button" aria-pressed="false">Show pixel values</button>
+      <label class="swatch" id="t-pick-wrap">Tile colour <input type="color" id="t-pick" value="#8a7060"></label>
+    </div>
+    <details class="explain"><summary>What’s happening</summary>
+      <p>Your brain doesn’t report the light coming from a patch; it estimates the <b>surface</b> by comparing it with its neighbours and allowing for shadows and illumination. A patch that sends the same light looks lighter when it seems to be in shadow or on a dark surround (Edward Adelson’s checker-shadow illusion is the famous example), and a single colour can look like two different colours on different grounds — the first lesson of Josef Albers’ <i>Interaction of Color</i> and a theme throughout Faber Birren’s writing on colour and human response.<sup><a href="index.html#r-albers">[17]</a><a href="index.html#r-birren">[7]</a></sup></p>
+    </details>
+  </article>
+
+  <article class="exhibit">
+    <div class="split side">
+      <div>
+        <header><h2>Paint versus light</h2>
+          <p class="prompt">Change the light, not the paint. Does the wall still look the same colour? Tap any surface to measure what actually reaches the screen.</p></header>
+        <div class="stage tall" id="room-stage"><canvas id="room" role="img" aria-label="3D room with adjustable paint and lighting"></canvas>
+          <span class="overlay-note">Drag to look around · tap to measure</span></div>
+      </div>
+      <div class="controls" style="display:grid;gap:16px">
+        <div><h3 style="font-size:1rem;margin-bottom:8px">Paint (the surfaces)</h3>
+          <div class="swatches">
+            <label class="swatch"><input type="color" id="p-wall" value="#e8e4dc"> Walls</label>
+            <label class="swatch"><input type="color" id="p-floor" value="#8a6a4a"> Floor</label>
+            <label class="swatch"><input type="color" id="p-sphere" value="#3d7bff"> Sphere</label>
+            <label class="swatch"><input type="color" id="p-cube" value="#ffb020"> Cube</label>
+          </div></div>
+        <div><h3 style="font-size:1rem;margin-bottom:8px">Lighting (the illumination)</h3>
+          <div class="seg" id="l-preset" role="group" aria-label="Light colour">
+            <button data-v="1900">Candle</button><button data-v="2700">Bulb</button><button data-v="5500" aria-pressed="true">Daylight</button><button data-v="9000">Blue sky</button><button data-v="magenta">Magenta</button><button data-v="green">Green</button>
+          </div>
+          <div class="field" style="margin-top:10px"><label for="l-kelvin">Colour temperature <output for="l-kelvin"></output></label><input type="range" id="l-kelvin" min="1500" max="12000" step="100" value="5500"></div>
+          <div class="field"><label for="l-int">Brightness <output for="l-int"></output></label><input type="range" id="l-int" min="5" max="200" value="100"></div>
+          <div class="field"><label for="l-dir">Light direction <output for="l-dir"></output></label><input type="range" id="l-dir" min="-80" max="80" value="-30"></div>
+        </div>
+        <div><h3 style="font-size:1rem;margin-bottom:8px">Measurement</h3>
+          <div class="swatches"><span class="swatch"><i id="m-paint"></i><span>Paint<br><b id="m-paint-t">tap a surface</b></span></span><span class="swatch"><i id="m-screen"></i><span>On screen<br><b id="m-screen-t">—</b></span></span></div>
+        </div>
+      </div>
+    </div>
+    <details class="explain"><summary>What’s happening</summary>
+      <p>Under candlelight the “white” wall sends orange light to your eye; under blue sky it sends blue. Yet it keeps looking roughly white — <b>colour constancy</b>. The visual system estimates the illuminant from the whole scene and discounts it, so you see the paint rather than the light. It works best with a rich scene and natural light colours; push it to magenta or green and constancy starts to fail. Measure the wall under different lights to see how far apart the screen colours really are.<sup><a href="index.html#r-foster">[18]</a></sup></p>
+    </details>
+  </article>
+</main>
+<footer class="site"><div class="wrap"><a href="motion.html">← Motion &amp; attention</a> · <a href="brain.html">Next: Follow a signal →</a></div></footer>
+<script type="module" src="js/exhibits/color.js"></script>
+</body>
+</html>

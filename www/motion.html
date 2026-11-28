@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#04050d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js"}}</script>
+<title>Motion &amp; attention — Visual Perception Lab</title>
+<meta name="description" content="The motion quartet, motion-induced blindness and motion silencing of colour change.">
+</head>
+<body>
+<header class="topbar" data-topbar></header>
+<main id="main" class="wrap">
+  <div class="page-head">
+    <h1><span class="grad-text">Motion &amp; attention</span></h1>
+    <p>Motion grabs the visual system’s attention — so strongly that it can decide what you see, erase what you don’t, and hide changes in plain sight.</p>
+    <p class="notice small">These demos flash and rotate. Look away if they feel uncomfortable. Each one can be paused.</p>
+  </div>
+
+  <article class="exhibit">
+    <header><h2>The motion quartet</h2>
+      <p class="prompt">Keep your eyes on the cross. Are the dots jumping up-and-down or side-to-side? Stretch the box until it flips.</p></header>
+    <div class="stage ratio-wide" style="max-height:70vh"><canvas id="quartet" role="img" aria-label="Two pairs of dots flashing alternately at the corners of a rectangle"></canvas>
+      <span class="overlay-note" id="q-note"></span></div>
+    <div class="controls">
+      <div class="field"><label for="q-aspect">Box shape (width ÷ height) <output for="q-aspect"></output></label><input type="range" id="q-aspect" min="50" max="200" value="100"></div>
+      <div class="field"><label for="q-rate">Flash interval <output for="q-rate"></output></label><input type="range" id="q-rate" min="120" max="700" step="10" value="300"></div>
+      <button class="btn small" id="q-v" type="button">I see up–down</button>
+      <button class="btn small" id="q-h" type="button">I see side-to-side</button>
+      <button class="btn small" id="q-pause" type="button" aria-pressed="false">Pause</button>
+      <span class="small muted" id="q-tally">Up–down 0 · side-to-side 0</span>
+    </div>
+    <details class="explain"><summary>What’s happening</summary>
+      <p>Only two frames alternate: dots on one diagonal, then on the other. Each dot could have travelled vertically or horizontally, and both answers fit. The visual system picks one global solution for all four dots and sticks with it, favouring the <b>shorter path</b> — so a tall box tends to look side-to-side and a wide box up-and-down. Near a square the percept flips spontaneously. Ramachandran and Anstis used such displays to show that apparent motion is solved for the whole pattern at once.<sup><a href="index.html#r-rama">[14]</a></sup></p>
+    </details>
+  </article>
+
+  <article class="exhibit">
+    <header><h2>Disappearing dots</h2>
+      <p class="prompt">Stare at the flickering centre for 20 seconds. Watch the three yellow dots out of the corner of your eye.</p></header>
+    <div class="stage ratio-sq" style="max-width:760px"><canvas id="mib" role="img" aria-label="Rotating grid of blue crosses with three stationary yellow dots"></canvas>
+      <span class="overlay-note" id="mib-note">Dots seen vanishing: 0</span></div>
+    <div class="controls">
+      <div class="field"><label for="mib-speed">Grid rotation <output for="mib-speed"></output></label><input type="range" id="mib-speed" min="0" max="240" value="120"></div>
+      <div class="field"><label for="mib-size">Dot size <output for="mib-size"></output></label><input type="range" id="mib-size" min="4" max="16" value="8"></div>
+      <div class="seg" id="mib-color" role="group" aria-label="Dot colour"><button data-v="#ffe14d" aria-pressed="true">Yellow</button><button data-v="#ff5a5a">Red</button><button data-v="#7dffb0">Green</button></div>
+      <button class="btn small" id="mib-tap" type="button">A dot vanished</button>
+      <button class="btn small" id="mib-pause" type="button" aria-pressed="false">Pause</button>
+    </div>
+    <details class="explain"><summary>What’s happening</summary>
+      <p>The yellow dots never change, yet one, two or all three disappear for seconds at a time — <b>motion-induced blindness</b>, discovered by Bonneh, Cooperman and Sagi in 2001. Stop the grid (rotation 0) and the effect fades. Proposed explanations include competition between the moving pattern and the static dots for awareness, and the brain treating an unchanging spot as noise to be filtered out — even though the dots are still being registered by early visual areas.<sup><a href="index.html#r-bonneh">[15]</a></sup></p>
+    </details>
+  </article>
+
+  <article class="exhibit">
+    <header><h2>Changes hidden by motion</h2>
+      <p class="prompt">Look at the centre. The dots keep changing colour. Now spin the ring — do they still seem to change?</p></header>
+    <div class="stage ratio-sq" style="max-width:760px"><canvas id="silence" role="img" aria-label="Ring of colour-changing dots that can rotate"></canvas>
+      <span class="overlay-note" id="s-note">Ring still</span></div>
+    <div class="controls">
+      <button class="btn primary small" id="s-spin" type="button" aria-pressed="false">Spin the ring</button>
+      <button class="btn small" id="s-auto" type="button" aria-pressed="false">Alternate every 3 s</button>
+      <div class="field"><label for="s-speed">Spin speed <output for="s-speed"></output></label><input type="range" id="s-speed" min="10" max="200" value="90"></div>
+      <div class="field"><label for="s-rate">Colour change rate <output for="s-rate"></output></label><input type="range" id="s-rate" min="10" max="200" value="80"></div>
+    </div>
+    <details class="explain"><summary>What’s happening</summary>
+      <p>Every dot changes colour at exactly the same rate whether or not the ring moves. When it spins, the changes seem to slow or stop: <b>motion silences awareness of visual change</b> (Suchow &amp; Alvarez, 2011). To notice that something changed, the brain has to compare one object over time; when objects move fast, that local comparison breaks down, and the changes slip by unseen.<sup><a href="index.html#r-suchow">[16]</a></sup></p>
+    </details>
+  </article>
+</main>
+<footer class="site"><div class="wrap"><a href="reversible.html">← Reversible motion</a> · <a href="color.html">Next: Colour &amp; light →</a></div></footer>
+<script type="module" src="js/exhibits/motion.js"></script>
+</body>
+</html>

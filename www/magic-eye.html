@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#04050d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js"}}</script>
+<title>Magic Eye — Visual Perception Lab</title>
+<meta name="description" content="Create original hidden 3D shapes in autostereograms with adjustable spacing and depth, a viewing guide and a reveal button.">
+</head>
+<body>
+<header class="topbar" data-topbar></header>
+<main id="main" class="wrap">
+  <div class="page-head">
+    <h1><span class="grad-text">Magic Eye</span></h1>
+    <p>A single flat picture can hide a 3D shape. Each strip of pattern repeats with tiny shifts; when your two eyes lock onto neighbouring repeats, the brain turns those shifts into depth.</p>
+  </div>
+  <article class="exhibit">
+    <header><h2>Make a hidden 3D shape</h2>
+      <p class="prompt">Pick a shape, relax your eyes and look “through” the picture until the two white dots become three. Then let the shape float up.</p></header>
+    <div class="guide-dots" id="guide" aria-hidden="true"><i></i><i></i></div>
+    <div class="stage" id="sirds-stage"><canvas id="sirds" role="img" aria-label="Autostereogram hiding a 3D shape"></canvas><canvas id="reveal" style="position:absolute;inset:0;opacity:0;transition:opacity .6s" aria-hidden="true"></canvas>
+      <span class="overlay-note" id="me-note">Generating…</span></div>
+    <div class="controls">
+      <div class="seg" id="me-shape" role="group" aria-label="Hidden shape">
+        <button data-v="sphere" aria-pressed="true">Ringed sphere</button><button data-v="eye">Eye</button><button data-v="star">Star</button><button data-v="spiral">Spiral stair</button><button data-v="ripple">Ripples</button><button data-v="cubes">Floating cubes</button><button data-v="word">Your word</button><button data-v="random">Surprise me</button>
+      </div>
+      <div class="field" id="word-field" hidden><label for="me-word">Hidden word</label><input id="me-word" maxlength="10" value="SEE" style="min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel-solid);color:var(--text);padding:6px 12px;font:inherit"></div>
+      <div class="field"><label for="me-spacing">Spacing (pattern width) <output for="me-spacing"></output></label><input type="range" id="me-spacing" min="50" max="140" value="84"></div>
+      <div class="field"><label for="me-depth">Depth <output for="me-depth"></output></label><input type="range" id="me-depth" min="10" max="55" value="33"></div>
+      <div class="seg" id="me-texture" role="group" aria-label="Pattern"><button data-v="nebula" aria-pressed="true">Nebula</button><button data-v="confetti">Confetti</button><button data-v="mosaic">Mosaic</button><button data-v="mono">Classic dots</button></div>
+      <div class="seg" id="me-mode" role="group" aria-label="Viewing method"><button data-v="wall" aria-pressed="true">Parallel (wall-eyed)</button><button data-v="cross">Cross-eyed</button></div>
+      <button class="btn primary small" id="me-reveal" type="button" aria-pressed="false">Reveal the shape</button>
+      <button class="btn small" id="me-new" type="button">New pattern</button>
+    </div>
+    <details class="explain" open><summary>Viewing guide</summary>
+      <ol>
+        <li>Hold the screen at a comfortable reading distance, level with your eyes. Bigger screens are easier; try landscape on a phone.</li>
+        <li>Look at the two dots above the picture. Let your eyes relax as if staring at something far behind the screen (<b>parallel</b>), until you see <b>three dots</b> — the middle one is your eyes’ two images fused.</li>
+        <li>Keep that relaxed focus and slowly drop your gaze into the pattern. Don’t chase it; the shape usually “clicks” after 10–30 seconds.</li>
+        <li>Can’t do parallel viewing? Choose <b>Cross-eyed</b>, hold a fingertip halfway to the screen, look at it, and move it until the dots make three.</li>
+        <li>Larger <b>spacing</b> is harder but deeper; smaller is easier. If it hurts, stop — about 1 in 20 people have limited stereo vision.</li>
+      </ol>
+    </details>
+    <details class="explain"><summary>What’s happening</summary>
+      <p>Your eyes are about 6 cm apart, so each sees the world from a slightly different place. Neurons in visual cortex compare the two images and turn horizontal offsets (<b>binocular disparity</b>) into depth. Béla Julesz showed in 1960 that random dots with no visible shape are enough; Christopher Tyler and Maureen Clarke folded both eyes’ images into one repeating picture, the <b>autostereogram</b>. This generator uses the Thimbleby–Inglis–Witten algorithm with hidden-surface removal: wherever the hidden surface is nearer, the pattern repeats a little sooner.<sup><a href="index.html#r-julesz">[11]</a><a href="index.html#r-tyler">[12]</a></sup></p>
+    </details>
+  </article>
+</main>
+<footer class="site"><div class="wrap"><a href="illusions.html">← 2D illusions</a> · <a href="reversible.html">Next: Reversible motion →</a></div></footer>
+<script type="module" src="js/exhibits/magic-eye.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#04050d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js"}}</script>
+<title>Interactive gallery — Visual Perception Lab</title>
+<meta name="description" content="Seven interactive exhibits about how humans see.">
+</head>
+<body>
+<header class="topbar" data-topbar></header>
+<main id="main" class="wrap">
+  <div class="page-head">
+    <h1><span class="grad-text">Interactive gallery</span></h1>
+    <p>Seven rooms of experiments. Each one starts with a short prompt — look and play first, then open “What’s happening” if you want the science.</p>
+  </div>
+  <div class="cards">
+      <a class="card" href="illusions.html"><span class="tag">2D illusions</span><img src="assets/art/illusions.jpg" alt="Three luminous discs whose notches outline a bright triangle" loading="lazy" width="800" height="500"><div class="body"><h3>Shapes that aren’t there</h3><p>Drag discs until a triangle appears from nothing. Recolour a fixed dot grid and watch it regroup.</p></div></a>
+      <a class="card" href="magic-eye.html"><span class="tag">Magic Eye</span><img src="assets/art/magic-eye.jpg" alt="A colourful autostereogram hiding a 3D shape" loading="lazy" width="800" height="500"><div class="body"><h3>Hidden 3D shapes</h3><p>Generate original stereograms, tune spacing and depth, follow the viewing guide, then reveal.</p></div></a>
+      <a class="card" href="reversible.html"><span class="tag">Reversible motion</span><img src="assets/art/reversible.jpg" alt="A glowing point sphere and wire cube that seem to spin either way" loading="lazy" width="800" height="500"><div class="body"><h3>Which way is it turning?</h3><p>Sphere, rings, torus and Necker cube that flip direction in your mind. Report each flip, then add depth.</p></div></a>
+      <a class="card" href="motion.html"><span class="tag">Motion &amp; attention</span><img src="assets/art/motion.jpg" alt="Rotating blue crosses with three yellow dots" loading="lazy" width="800" height="500"><div class="body"><h3>Motion plays tricks</h3><p>The motion quartet, dots that vanish while you stare, and colour changes that stop when things move.</p></div></a>
+      <a class="card" href="color.html"><span class="tag">Colour &amp; light</span><img src="assets/art/color.jpg" alt="A 3D room lit in warm light" loading="lazy" width="800" height="500"><div class="body"><h3>Paint versus light</h3><p>Identical tiles that look different, and a 3D room where paint and lighting are controlled separately.</p></div></a>
+      <a class="card" href="brain.html"><span class="tag">Brain</span><img src="assets/art/brain.jpg" alt="A translucent brain cutaway with glowing visual pathways" loading="lazy" width="800" height="500"><div class="body"><h3>Follow a signal</h3><p>Rotate a brain cutaway and trace light from retina to thalamus to cortex, then light up colour, depth and motion areas.</p></div></a>
+      <a class="card" href="gallery-3d.html"><span class="tag">3D gallery</span><img src="assets/art/gallery-3d.jpg" alt="A geometric garden of glowing polyhedral flowers" loading="lazy" width="800" height="500"><div class="body"><h3>Luminous loops</h3><p>The particle sphere, orbital rings and an evolving geometric garden. Orbit, slow down or pause.</p></div></a>
+  </div>
+  <p style="margin:34px 0" class="muted small">New here? Start with <a href="reversible.html">Reversible motion</a> or the <a href="magic-eye.html">Magic Eye</a>. Everything works offline once loaded, and in the Android app.</p>
+</main>
+<footer class="site"><div class="wrap"><a href="index.html">Entrance</a> · <a href="lab.html">Site index</a> · <a href="index.html#references">References</a></div></footer>
+<script type="module" src="js/common.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#04050d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js"}}</script>
+<title>2D illusions — Visual Perception Lab</title>
+<meta name="description" content="Drag shapes to reveal an illusory triangle; recolour a fixed dot pattern to change how it groups.">
+</head>
+<body>
+<header class="topbar" data-topbar></header>
+<main id="main" class="wrap">
+  <div class="page-head">
+    <h1><span class="grad-text">2D illusions</span></h1>
+    <p>Your visual system doesn’t just record edges and colours — it decides what belongs together and fills in what seems to be missing.</p>
+  </div>
+
+  <article class="exhibit" id="kanizsa-ex">
+    <header><h2>The triangle that isn’t there</h2>
+      <p class="prompt">Drag the three discs onto the faint marks. When their notches line up, look at the space between them.</p></header>
+    <div class="stage ratio-sq" id="kanizsa-stage" style="max-width:820px"><canvas id="kanizsa" aria-label="Kanizsa illusion: three draggable notched discs" role="img"></canvas>
+      <span class="overlay-note" id="kanizsa-note">0 / 3 in place</span></div>
+    <div class="controls">
+      <button class="btn small" id="k-scatter" type="button">Scatter</button>
+      <button class="btn small" id="k-solve" type="button">Snap all</button>
+      <button class="btn small" id="k-outline" type="button" aria-pressed="false">Outline corners</button>
+      <button class="btn small" id="k-peek" type="button" aria-pressed="false">Show where edges “are”</button>
+      <div class="seg" id="k-field" role="group" aria-label="Field"><button data-v="dark" aria-pressed="true">Dark field</button><button data-v="light" aria-pressed="false">Light field</button></div>
+      <div class="seg" id="k-color" role="group" aria-label="Disc colour"><button data-v="#ffffff" aria-pressed="true">White</button><button data-v="#4fe3ff">Cyan</button><button data-v="#ff4fd8">Magenta</button><button data-v="#ffc857">Gold</button></div>
+    </div>
+    <details class="explain"><summary>What’s happening</summary>
+      <p>No line or brightness step is drawn between the discs, yet most people see a triangle with crisp edges that looks brighter (on a light field) or darker than the background. This is an <b>illusory (subjective) contour</b>, described by Gaetano Kanizsa in 1976. The brain treats the aligned notches as corners of an object in front, partly covering three whole discs — the simplest explanation of the scene — and neurons in early visual areas (V2 in particular) respond to the implied edge. Rotate a disc out of line and the triangle collapses.<sup><a href="index.html#r-kanizsa">[9]</a></sup></p>
+    </details>
+  </article>
+
+  <article class="exhibit" id="group-ex">
+    <header><h2>Same dots, new groups</h2>
+      <p class="prompt">The dots never move. Change only their colours — do you now see rows, columns, diagonals or a shape?</p></header>
+    <div class="stage ratio-sq" id="group-stage" style="max-width:820px"><canvas id="groups" aria-label="Grid of dots that can be recoloured" role="img"></canvas>
+      <span class="overlay-note" style="bottom:auto;top:10px">Tap or drag across dots to paint them</span></div>
+    <div class="controls">
+      <div class="seg" id="g-pattern" role="group" aria-label="Colour pattern">
+        <button data-v="none" aria-pressed="true">One colour</button><button data-v="rows">Rows</button><button data-v="cols">Columns</button><button data-v="diag">Diagonals</button><button data-v="blocks">Blocks</button><button data-v="rings">Rings</button><button data-v="figure">Hidden figure</button>
+      </div>
+      <div class="field"><label for="g-diff">Colour difference <output for="g-diff"></output></label><input type="range" id="g-diff" min="0" max="100" value="70"></div>
+      <div class="seg" id="g-paint" role="group" aria-label="Paint colour"><button data-v="0" aria-pressed="true">Paint A</button><button data-v="1">Paint B</button></div>
+      <button class="btn small" id="g-show-grid" type="button" aria-pressed="false">Show spacing</button>
+    </div>
+    <details class="explain"><summary>What’s happening</summary>
+      <p>Every dot sits exactly the same distance from its neighbours, so position alone gives no reason to group them. Colour does: by the Gestalt principle of <b>similarity</b>, elements that look alike are seen as belonging together. Turn the colour difference down and the groups weaken; turn it to zero and the grid becomes ambiguous again. Grouping happens fast and automatically — you can’t easily “unsee” it.<sup><a href="index.html#r-wagemans">[10]</a></sup></p>
+    </details>
+  </article>
+</main>
+<footer class="site"><div class="wrap"><a href="gallery.html">← Gallery</a> · <a href="magic-eye.html">Next: Magic Eye →</a></div></footer>
+<script type="module" src="js/exhibits/illusions.js"></script>
+</body>
+</html>

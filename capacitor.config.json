@@ -1,0 +1,11 @@
+{
+  "appId": "io.github.jalam1001.visualperceptionlab",
+  "appName": "Visual Perception Lab",
+  "webDir": "www",
+  "backgroundColor": "#04050d",
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": false,
+    "webContentsDebuggingEnabled": false
+  }
+}

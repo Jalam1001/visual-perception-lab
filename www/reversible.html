@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#04050d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js"}}</script>
+<title>Reversible motion — Visual Perception Lab</title>
+<meta name="description" content="A rotating sphere, rings, torus and Necker cube that seem to reverse direction. Report each flip, then add a depth cue.">
+</head>
+<body>
+<header class="topbar" data-topbar></header>
+<main id="main" class="wrap">
+  <div class="page-head">
+    <h1><span class="grad-text">Reversible motion</span></h1>
+    <p>These objects always turn the same way. But a flat picture of a spinning object fits two 3D answers — turning left with the near side in front, or turning right with it behind — and your brain keeps switching between them.</p>
+  </div>
+  <article class="exhibit">
+    <div class="split side">
+      <div>
+        <header><h2 id="rev-title">Which way is it turning?</h2>
+          <p class="prompt" id="rev-prompt">Watch the centre for a while. Each time the direction seems to flip, tap “I saw it reverse”.</p></header>
+        <div class="stage tall" id="rev-stage"><canvas id="rev" role="img" aria-label="Rotating 3D object drawn as points"></canvas>
+          <span class="overlay-note" id="rev-note">No depth cue</span></div>
+      </div>
+      <div class="controls" style="display:grid;gap:14px">
+        <div class="seg" id="rev-obj" role="group" aria-label="Object"><button data-v="sphere" aria-pressed="true">Sphere</button><button data-v="rings">Rings</button><button data-v="torus">Torus</button><button data-v="cube">Necker cube</button></div>
+        <button class="btn primary" id="rev-report" type="button" style="min-height:64px;font-size:1.1rem">I saw it reverse</button>
+        <div class="tally" aria-live="polite">
+          <div>Without depth cue<b id="t-off">0</b><span id="r-off">—</span></div>
+          <div>With depth cue<b id="t-on">0</b><span id="r-on">—</span></div>
+        </div>
+        <button class="btn" id="rev-cue" type="button" aria-pressed="false">Add a depth cue</button>
+        <div class="field"><label for="rev-speed">Speed <output for="rev-speed"></output></label><input type="range" id="rev-speed" min="0" max="100" value="40"></div>
+        <div class="controls" style="padding:0;border:0">
+          <button class="btn small" id="rev-pause" type="button" aria-pressed="false">Pause</button>
+          <button class="btn small" id="rev-truth" type="button">Show true direction</button>
+          <button class="btn small" id="rev-reset" type="button">Reset counts</button>
+        </div>
+        <p class="small muted" id="rev-truth-text" hidden></p>
+      </div>
+    </div>
+    <details class="explain"><summary>What’s happening</summary>
+      <p>Without a depth cue the object is drawn in <b>orthographic projection</b>: every point is the same size and brightness and nothing hides anything, so the image of an object turning clockwise is exactly the image of its mirror twin turning anticlockwise. The <b>kinetic depth effect</b> lets you see a solid 3D shape from motion alone, but not which way round it is — so perception alternates, like the Necker cube that Louis Necker described in 1832.<sup><a href="index.html#r-wallach">[13]</a></sup></p>
+      <p>The depth cue adds <b>perspective</b> (near parts bigger), <b>shading</b> (far parts dimmer) and <b>occlusion</b> (a dark core hides the back). With these the true direction wins and reversals should drop sharply. Compare your two counts per minute. Brain imaging links these switches to activity in parietal and frontal areas that seem to “re-decide” an ambiguous interpretation.<sup><a href="index.html#r-wallach">[13]</a></sup></p>
+    </details>
+  </article>
+</main>
+<footer class="site"><div class="wrap"><a href="magic-eye.html">← Magic Eye</a> · <a href="motion.html">Next: Motion &amp; attention →</a></div></footer>
+<script type="module" src="js/exhibits/reversible.js"></script>
+</body>
+</html>
