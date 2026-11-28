@@ -1,6 +1,6 @@
 // Procedural brain cutaway with the visual pathway: retina → optic nerve → chiasm → optic tract → LGN (thalamus)
 // → optic radiation → V1 → V2/V3 → V4 (colour), MT/V5 (motion), V3A (depth). All geometry is generated here.
-import * as THREE from 'three';
+import * as THREE from '../../vendor/three/three.module.min.js';
 import { OrbitControls } from '../../vendor/three/OrbitControls.js';
 import { loop, maxDPR, seg, range, reducedMotion, isSmall } from '../common.js';
 const $ = (id) => document.getElementById(id);

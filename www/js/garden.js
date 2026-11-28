@@ -1,6 +1,6 @@
 // Evolving geometric garden: phyllotaxis flowers of polyhedral petals that grow, bloom, wither and re-seed,
 // around a floating nest of rotating Platonic solids. Instanced meshes keep it light enough for phones.
-import * as THREE from 'three';
+import * as THREE from '../vendor/three/three.module.min.js';
 import { OrbitControls } from '../vendor/three/OrbitControls.js';
 import { loop, maxDPR, reducedMotion, isSmall, rng } from './common.js';
 

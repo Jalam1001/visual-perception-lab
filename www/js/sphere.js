@@ -1,6 +1,6 @@
 // Signature animation: a luminous particle sphere wrapped in interweaving orbital rings.
 // Pure three.js points + small GLSL shaders, additive glow, adaptive resolution for phones.
-import * as THREE from 'three';
+import * as THREE from '../vendor/three/three.module.min.js';
 import { OrbitControls } from '../vendor/three/OrbitControls.js';
 import { loop, maxDPR, reducedMotion, isSmall } from './common.js';
 

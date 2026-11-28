@@ -69,7 +69,7 @@ npm run vendor          # copy three.js into www/vendor (already committed)
 npm run serve           # http://localhost:4321/
 ```
 
-There is no bundler: `www/` is plain HTML, CSS and ES modules with an import map for three.js.
+There is no bundler: `www/` is plain HTML, CSS and ES modules that import the vendored three.js by relative path (no import map, so older Android WebViews work too).
 
 ## Regenerate the artwork
 

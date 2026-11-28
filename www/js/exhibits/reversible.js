@@ -1,4 +1,4 @@
-import * as THREE from 'three';
+import * as THREE from '../../vendor/three/three.module.min.js';
 import { loop, maxDPR, seg, range, reducedMotion } from '../common.js';
 
 const cv = document.getElementById('rev');

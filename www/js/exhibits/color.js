@@ -1,4 +1,4 @@
-import * as THREE from 'three';
+import * as THREE from '../../vendor/three/three.module.min.js';
 import { OrbitControls } from '../../vendor/three/OrbitControls.js';
 import { fitCanvas, seg, range, loop, maxDPR, rng } from '../common.js';
 const $ = (id) => document.getElementById(id);
